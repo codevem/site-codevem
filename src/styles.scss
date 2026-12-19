@@ -1,0 +1,14 @@
+@use '@angular/material' as mat;
+@use 'bootstrap/scss/bootstrap-grid'; // do Bootstrap só a grade
+@use 'bootstrap/scss/bootstrap-utilities'; // e os utilitários de espaço/flex
+
+html {
+  @include mat.theme((
+    color: (primary: mat.$blue-palette, tertiary: mat.$chartreuse-palette),
+    typography: Inter,
+    density: 0,
+  ));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; }
