@@ -1,0 +1,9 @@
+.contato { background: var(--lima); padding: 80px 0; color: var(--marinho);
+  h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
+  p { color: #34401a; font-size: 17px; } }
+.form { background: #fff; border-radius: 24px; padding: 28px 24px 20px; box-shadow: 0 30px 60px -30px #0f172966; }
+.robo { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.falhou { margin: 0; font-size: 14px; color: #9d2b2f; a { color: var(--azul); font-weight: 600; } }
+.ok { background: #fff; border-radius: 24px; padding: 32px; animation: demo-entra 0.4s var(--ease);
+  strong { font: 800 28px Outfit; } p { color: var(--mudo); margin-top: 6px; } }
+@media (max-width: 575px) { .contato { padding: 56px 0; } .form { padding: 20px 16px 12px; } }

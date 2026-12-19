@@ -1,0 +1,64 @@
+<section id="contato" class="contato">
+  <div class="container-xl">
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-lg-5">
+        <h2>Conte a dor. A gente responde com o sistema.</h2>
+        <p class="mt-3">Responda em 1 minuto. A gente estuda o seu caso e volta no WhatsApp com uma ideia de solução, sem compromisso.</p>
+      </div>
+
+      <div class="col-lg-7">
+        @if (estado() === 'enviado') {
+          <div class="ok" role="status">
+            <strong>Recebido! ✅</strong>
+            <p>Obrigado, {{ form.controls.nome.value.split(' ')[0] }}. A gente responde no seu WhatsApp em até 1 dia útil.</p>
+          </div>
+        } @else {
+          <form class="form" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+            <div class="row g-3">
+              <mat-form-field appearance="outline" class="col-md-6">
+                <mat-label>Seu nome</mat-label>
+                <input matInput formControlName="nome" autocomplete="name" />
+                @if (form.controls.nome.invalid) { <mat-error>Escreva seu nome.</mat-error> }
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="col-md-6">
+                <mat-label>WhatsApp com DDD</mat-label>
+                <input matInput formControlName="whatsapp" mask="(00) 0000-0000||(00) 00000-0000" inputmode="tel" autocomplete="tel-national" />
+                @if (form.controls.whatsapp.invalid) { <mat-error>Confira o número com DDD.</mat-error> }
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="col-md-6">
+                <mat-label>Nome do negócio</mat-label>
+                <input matInput formControlName="negocio" autocomplete="organization" />
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="col-md-6">
+                <mat-label>O que você precisa</mat-label>
+                <mat-select formControlName="solucao">
+                  @for (s of solucoes; track s.id) { <mat-option [value]="s.id">{{ s.nome }}</mat-option> }
+                  <mat-option value="outro">Ainda não sei</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="col-12">
+                <mat-label>Qual é a dor hoje?</mat-label>
+                <textarea matInput formControlName="dor" rows="3" maxlength="1000"
+                  placeholder="Ex.: as encomendas chegam pelo direct e eu perco metade."></textarea>
+                @if (form.controls.dor.invalid) { <mat-error>Conte um pouco do problema.</mat-error> }
+              </mat-form-field>
+              <label class="robo" aria-hidden="true">Site <input formControlName="site" tabindex="-1" autocomplete="off" /></label>
+
+              <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                <button mat-flat-button class="bt-escuro" type="submit" [disabled]="estado() === 'enviando'">
+                  {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar e falar com a codevem' }}
+                </button>
+                @if (estado() === 'erro') {
+                  <p class="falhou" role="alert">
+                    {{ mensagemErro() || 'Não conseguimos enviar agora.' }}
+                    <a [href]="mailto()">Mandar por e-mail</a>
+                  </p>
+                }
+              </div>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>
