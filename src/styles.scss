@@ -62,3 +62,11 @@ p { margin: 0; text-wrap: pretty; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+// Acessibilidade -------------------------------------------------------------
+.pular { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--lima); color: var(--marinho); font-weight: 700; padding: 10px 16px; border-radius: 12px; transition: top 0.15s;
+  &:focus { top: 12px; } }
+:focus-visible { outline: 3px solid var(--lima); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

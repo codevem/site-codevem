@@ -35,12 +35,12 @@
           </div>
         } @else {
           @switch (atual()) {
-            @case ('app') { <app-marmita /> }
-            @case ('sistema') { <app-casa-forte /> }
-            @case ('agenda') { <app-agendai /> }
-            @case ('orcamento') { <app-orcaja /> }
-            @case ('loja') { <app-caju /> }
-            @case ('automacao') { <app-sorriso /> }
+            @case ('app') { @defer (on immediate) { <app-marmita /> } @loading (after 150ms; minimum 300ms) { <div class="carregando" aria-label="Carregando o protótipo"></div> } }
+            @case ('sistema') { @defer (on immediate) { <app-casa-forte /> } @loading (after 150ms; minimum 300ms) { <div class="carregando" aria-label="Carregando o protótipo"></div> } }
+            @case ('agenda') { @defer (on immediate) { <app-agendai /> } @loading (after 150ms; minimum 300ms) { <div class="carregando" aria-label="Carregando o protótipo"></div> } }
+            @case ('orcamento') { @defer (on immediate) { <app-orcaja /> } @loading (after 150ms; minimum 300ms) { <div class="carregando" aria-label="Carregando o protótipo"></div> } }
+            @case ('loja') { @defer (on immediate) { <app-caju /> } @loading (after 150ms; minimum 300ms) { <div class="carregando" aria-label="Carregando o protótipo"></div> } }
+            @case ('automacao') { @defer (on immediate) { <app-sorriso /> } @loading (after 150ms; minimum 300ms) { <div class="carregando" aria-label="Carregando o protótipo"></div> } }
             @default {
               <div class="em-breve">
                 <strong>{{ sel().nome }}</strong>

@@ -41,3 +41,7 @@
   .aba { padding: 12px; strong { font-size: 14px; } span { font-size: 12px; } }
   .camadas { min-height: 0; }
 }
+
+.carregando { min-height: 420px; background: linear-gradient(90deg, #f3f5fa 0 40%, #e8ecf3 50%, #f3f5fa 60%) 0 0 / 300% 100%; animation: brilho 1.2s linear infinite; }
+@keyframes brilho { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .carregando { animation: none; } }
