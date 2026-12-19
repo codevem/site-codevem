@@ -1,0 +1,40 @@
+<div class="demo">
+  <section class="demo-painel" aria-label="Agenda do salão">
+    <header>
+      <div><small>Agendaí · Studio Bella</small><h2>{{ agenda.diaTexto() }}</h2></div>
+      <span class="dica">{{ agenda.livres() }} horários livres</span>
+    </header>
+
+    <div class="grade" role="grid" aria-label="Horários por profissional">
+      <span></span>
+      @for (p of profissionais; track p) { <b role="columnheader">{{ p }}</b> }
+      @for (h of horas; track h) {
+        <span class="h" role="rowheader">{{ h }}</span>
+        @for (p of profissionais; track p) {
+          @let dono = agenda.ocupadoPor(p, h);
+          @let meu = agenda.ehMeu(p, h);
+          <button class="slot" [class.oc]="!!dono" [class.meu]="meu" [disabled]="!!dono"
+            [attr.aria-label]="dono ? h + ' com ' + p + ', ocupado' : meu ? 'Seu horário: ' + h + ' com ' + p + '. Toque para cancelar' : 'Marcar ' + h + ' com ' + p"
+            (click)="agenda.marcar(p, h)">
+            {{ meu ? 'Você ✓' : (dono || 'livre') }}
+          </button>
+        }
+      }
+    </div>
+    @if (agenda.aviso()) { <p class="aviso" role="status">{{ agenda.aviso() }}</p> }
+  </section>
+
+  <aside class="demo-lado">
+    <div class="cel chat">
+      <div class="cel-topo">WhatsApp <span aria-hidden="true">💬</span></div>
+      @if (agenda.meu(); as m) {
+        <div class="bolha b">Oi! Seu horário está confirmado ✅<br /><b>{{ m.hora }} com {{ m.profissional }}</b><br />Te lembro 2h antes.</div>
+        <div class="bolha c">Perfeito, obrigada!</div>
+        <div class="bolha b">Precisando remarcar, é só tocar em outro horário 😉</div>
+      } @else {
+        <div class="bolha b cinza">Marque um horário ao lado e veja a confirmação chegar aqui.</div>
+      }
+    </div>
+    <p>Sem troca de mensagem: o cliente marca e recebe o lembrete.</p>
+  </aside>
+</div>
