@@ -1,0 +1,53 @@
+<div class="demo">
+  <section class="demo-painel" aria-label="Coleção verão">
+    <header>
+      <div><small>Ateliê Caju · moda feminina</small><h2>Coleção verão</h2></div>
+      <span class="dica">Adicione à sacola</span>
+    </header>
+
+    <ul class="grade">
+      @for (p of produtos; track p.nome; let i = $index) {
+        <li [style.--i]="i">
+          <button class="peca" [class.na-sacola]="loja.tem(p.nome)" (click)="loja.alternar(p.nome)"
+            [attr.aria-pressed]="loja.tem(p.nome)" [attr.aria-label]="(loja.tem(p.nome) ? 'Tirar da sacola: ' : 'Pôr na sacola: ') + p.nome">
+            <span class="foto" [style.background]="p.cor">
+              <span class="material-symbols-rounded" aria-hidden="true">{{ p.icone }}</span>
+              <i aria-hidden="true">{{ loja.tem(p.nome) ? '✓' : '+' }}</i>
+            </span>
+            <strong>{{ p.nome }}</strong>
+            <small>{{ p.preco | currency: 'BRL' : 'symbol' : '1.0-0' }}</small>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <aside class="demo-lado">
+    <div class="cel">
+      <div class="cel-topo">Sacola <b class="qtd">{{ loja.sacola().length }}</b></div>
+      @switch (loja.etapa()) {
+        @case ('sacola') {
+          <div class="itens">
+            @for (n of loja.sacola(); track n) { <div class="cel-item"><span>{{ n }}</span></div> }
+            @empty { <p class="vazio">Toque numa peça para começar.</p> }
+          </div>
+          <div class="tot">{{ loja.total() | currency: 'BRL' : 'symbol' : '1.0-0' }}</div>
+          <button mat-flat-button class="w-100 azul" (click)="loja.pagarNoPix()" [disabled]="!loja.sacola().length">Pagar no Pix</button>
+        }
+        @case ('pix') {
+          <div class="qr" aria-hidden="true">
+            @for (c of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]; track c) { <i [class.on]="(c * 7 + loja.total()) % 3 !== 0"></i> }
+          </div>
+          <code class="copia" [title]="loja.pix()">{{ loja.pix() || 'Gerando código…' }}</code>
+          <div class="tot pequeno">{{ loja.total() | currency: 'BRL' : 'symbol' : '1.0-0' }}</div>
+          <button mat-flat-button class="w-100 azul" (click)="loja.confirmar()" [disabled]="!loja.pix()">Simular Pix pago</button>
+        }
+        @case ('pago') {
+          <div class="ok">Pedido confirmado ✓<small>O Ateliê Caju já recebeu o pedido pronto para separar.</small></div>
+          <button mat-stroked-button class="w-100" (click)="loja.recomecar()">Comprar de novo</button>
+        }
+      }
+    </div>
+    <p>A vitrine do direct virou loja: escolhe, paga e pronto.@if (loja.vendidos()) { <b> {{ loja.vendidos() }} pago(s) hoje.</b> }</p>
+  </aside>
+</div>

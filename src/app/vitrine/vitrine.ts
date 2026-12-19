@@ -6,6 +6,7 @@ import { CasaForte } from '../demos/casa-forte/casa-forte';
 import { Orcaja } from '../demos/orcaja/orcaja';
 import { Sorriso } from '../demos/sorriso/sorriso';
 import { Agendai } from '../demos/agendai/agendai';
+import { Caju } from '../demos/caju/caju';
 import { SOLUCOES, Solucao } from './solucoes';
 
 type Modo = 'resolvido' | 'antes';
@@ -17,7 +18,7 @@ type Modo = 'resolvido' | 'antes';
  */
 @Component({
   selector: 'app-vitrine',
-  imports: [Moldura, Marmita, CasaForte, Orcaja, Sorriso, Agendai],
+  imports: [Moldura, Marmita, CasaForte, Orcaja, Sorriso, Agendai, Caju],
   templateUrl: './vitrine.html',
   styleUrl: './vitrine.scss',
 })
