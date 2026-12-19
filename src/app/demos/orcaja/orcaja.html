@@ -43,7 +43,7 @@
 
   <aside class="demo-lado">
     <div class="cel">
-      <div class="cel-topo">Orçamento #{{ orc.codigo() }} <span aria-hidden="true">⚡</span></div>
+      <div class="cel-topo">Orçamento #{{ orc.codigo().slice(0, 6).toUpperCase() }} <span aria-hidden="true">⚡</span></div>
       <small class="para">Para: {{ orc.cliente() || 'cliente' }}</small>
       <div class="doc">
         @for (i of orc.visiveis(); track i.nome) {
