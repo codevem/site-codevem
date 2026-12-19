@@ -52,4 +52,4 @@ src/app/contato/     formulário de contato
 supabase/migrations/ tabelas e regras de acesso (RLS)
 ```
 
-Regras de trabalho em [CONTRIBUTING.md](CONTRIBUTING.md) e cuidados de segurança em [SEGURANCA.md](SEGURANCA.md).
+Regras de trabalho em [CONTRIBUTING.md](CONTRIBUTING.md) e cuidados de segurança em [SEGURANCA.md](SEGURANCA.md). Para pôr no ar com banco e e-mail, siga [docs/PUBLICAR.md](docs/PUBLICAR.md).
