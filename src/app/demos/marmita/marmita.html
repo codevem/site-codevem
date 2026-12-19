@@ -2,6 +2,7 @@
   <section class="demo-painel" aria-label="Painel da cozinha">
     <header>
       <div><small>Marmita da Nega</small><h2>Pedidos de hoje</h2></div>
+      @if (loja.aoVivo()) { <span class="ao-vivo">● ao vivo</span> }
       <span class="dica">Toque no status para avançar</span>
     </header>
 
