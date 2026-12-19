@@ -1,4 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Metricas } from '../core/metricas';
 import { Moldura } from '../palco/moldura';
 import { Marmita } from '../demos/marmita/marmita';
 import { CasaForte } from '../demos/casa-forte/casa-forte';
@@ -20,6 +21,7 @@ type Modo = 'resolvido' | 'antes';
   styleUrl: './vitrine.scss',
 })
 export class Vitrine {
+  private readonly metricas = inject(Metricas);
   protected readonly solucoes = SOLUCOES;
   protected readonly atual = signal<Solucao['id']>(idDoEndereco());
   protected readonly modo = signal<Modo>('resolvido');
@@ -29,6 +31,12 @@ export class Vitrine {
     this.atual.set(id);
     this.modo.set('resolvido');
     history.replaceState(null, '', `#${id}`);
+    this.metricas.registrar('aba', id);
+  }
+
+  verAntes() {
+    this.modo.set('antes');
+    this.metricas.registrar('antes', this.atual());
   }
 }
 

@@ -15,7 +15,7 @@
     <div class="topo-palco">
       <p class="legenda"><b>{{ sel().cliente }}</b> · {{ modo() === 'antes' ? sel().antes : sel().depois }}</p>
       <div class="troca" role="group" aria-label="Ver antes ou depois">
-        <button [attr.aria-pressed]="modo() === 'antes'" (click)="modo.set('antes')"><i></i>Antes</button>
+        <button [attr.aria-pressed]="modo() === 'antes'" (click)="verAntes()"><i></i>Antes</button>
         <button [attr.aria-pressed]="modo() === 'resolvido'" (click)="modo.set('resolvido')"><i></i>Resolvido</button>
       </div>
     </div>
