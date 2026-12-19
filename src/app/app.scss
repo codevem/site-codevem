@@ -1,1 +1,5 @@
-h1 { font-size: 48px; }
+.hero { background: var(--azul); color: #fff; padding: 72px 0 56px; }
+h1 { font-size: clamp(42px, 7vw, 84px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 800; }
+h1 mark { background: var(--lima); color: var(--marinho); padding: 0 0.12em; border-radius: 0.12em; box-decoration-break: clone; }
+.sub { color: #dce4ff; font-size: 18px; max-width: 46ch; }
+@media (max-width: 575px) { .hero { padding-top: 40px; } }

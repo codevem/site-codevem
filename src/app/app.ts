@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { Topo } from './layout/topo';
+import { Rodape } from './layout/rodape';
 
 @Component({
   selector: 'app-root',
-  imports: [MatButtonModule],
+  imports: [Topo, Rodape],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

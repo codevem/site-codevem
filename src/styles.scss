@@ -2,13 +2,63 @@
 @use 'bootstrap/scss/bootstrap-grid'; // do Bootstrap só a grade
 @use 'bootstrap/scss/bootstrap-utilities'; // e os utilitários de espaço/flex
 
+// Cores da marca codevem
+:root {
+  --nevoa: #f3f5fa;
+  --marinho: #0f1729;
+  --marinho2: #18223a;
+  --azul: #2f5bff;
+  --azul-esc: #2148db;
+  --lima: #c6f24e;
+  --mudo: #55607a;
+  --mudo-esc: #aeb8cf;
+  --linha: #d9dfec;
+  --dor: #e5484d;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 html {
+  color-scheme: light;
   @include mat.theme((
     color: (primary: mat.$blue-palette, tertiary: mat.$chartreuse-palette),
-    typography: Inter,
+    typography: (plain-family: 'Inter', brand-family: 'Outfit'),
     density: 0,
   ));
+  // a marca por cima do tema Material 3
+  --mat-sys-primary: #2f5bff;
+  --mat-sys-on-primary: #fff;
+  --mat-sys-surface: #f3f5fa;
+  --mat-sys-on-surface: #0f1729;
+  --mat-sys-outline: #b9c2d6;
+  @include mat.button-overrides((
+    filled-container-shape: 12px,
+    outlined-container-shape: 12px,
+    filled-container-height: 48px,
+    outlined-container-height: 48px,
+  ));
+  @include mat.form-field-overrides((outlined-container-shape: 12px));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-family: Inter, system-ui, sans-serif; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--nevoa);
+  color: var(--marinho);
+  font: 16px/1.6 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: Outfit, Inter, sans-serif; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 8px; }
+.material-symbols-rounded { font-size: 20px; vertical-align: middle; }
+
+// botões nas cores da marca
+.bt-lima { --mat-button-filled-container-color: var(--lima); --mat-button-filled-label-text-color: var(--marinho); }
+.bt-escuro { --mat-button-filled-container-color: var(--marinho); --mat-button-filled-label-text-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
