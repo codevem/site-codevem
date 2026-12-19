@@ -1,0 +1,19 @@
+// Ciclo de 6 s: linhas entram, o dedo toca no botão, aparece o "pronto".
+$ciclo: 6s;
+.cel-st { position: relative; width: 100%; aspect-ratio: 9 / 17; background: #fff; border-radius: 18px; border: 5px solid #0b1222; padding: 10px 7px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; color: var(--marinho); font-size: 8.5px; }
+.nome { font: 700 11px Outfit; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.linha { display: flex; justify-content: space-between; gap: 4px; border: 1px solid var(--linha); border-radius: 8px; padding: 6px 7px; opacity: 0;
+  animation: entra $ciclo var(--ease) infinite; animation-delay: calc(var(--i) * 0.35s);
+  span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } em { font-style: normal; font-weight: 700; white-space: nowrap; } }
+.bt { margin-top: auto; background: var(--azul); color: #fff; border-radius: 9px; padding: 8px 4px; text-align: center; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: aperta $ciclo infinite; }
+.dedo { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #ffffffaa; border: 2px solid #fff; box-shadow: 0 2px 10px #0006; left: 50%; bottom: 14px; opacity: 0; animation: dedo $ciclo var(--ease) infinite; }
+.pronto { position: absolute; left: 8px; right: 8px; top: 40%; background: var(--lima); border-radius: 10px; padding: 10px 8px; text-align: center; font: 700 11px Outfit; opacity: 0; transform: scale(0.8); animation: pronto $ciclo var(--ease) infinite; }
+.grande { font-size: 13px; border-width: 8px; border-radius: 30px; padding: 20px 14px; gap: 9px;
+  .nome { font-size: 17px; } .linha { padding: 10px; border-radius: 12px; } .bt { padding: 12px; border-radius: 12px; }
+  .pronto { font-size: 17px; padding: 16px; border-radius: 14px; } .dedo { width: 34px; height: 34px; } }
+
+@keyframes entra { 0%, 4% { opacity: 0; transform: translateY(8px); } 12%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes dedo { 0%, 45% { opacity: 0; transform: translate(10px, 40px); } 55% { opacity: 1; transform: translate(-50%, 0); } 60% { transform: translate(-50%, 0) scale(0.8); } 66%, 100% { opacity: 0; transform: translate(-50%, 0); } }
+@keyframes aperta { 0%, 58% { transform: none; filter: none; } 61% { transform: scale(0.94); filter: brightness(1.2); } 66%, 100% { transform: none; } }
+@keyframes pronto { 0%, 64% { opacity: 0; transform: scale(0.8); } 70%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .linha, .pronto { animation: none; opacity: 1; transform: none; } .pronto { position: static; } .dedo, .bt { animation: none; } }

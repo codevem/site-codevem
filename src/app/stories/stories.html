@@ -1,0 +1,44 @@
+<section class="faixa-stories" id="videos" aria-labelledby="titulo-stories">
+  <div class="container-xl">
+    <div class="cabeca">
+      <h2 id="titulo-stories">Veja em movimento.</h2>
+      <p>Cada story mostra a dor e o sistema resolvendo, em 8 segundos.</p>
+    </div>
+    <ul class="trilho">
+      @for (s of stories; track s.id; let i = $index) {
+        <li>
+          <button class="card" (click)="abrir(i)" [attr.aria-label]="'Ver story: ' + s.nome">
+            <span class="tela">
+              <span class="selo">✓ {{ s.nome }}</span>
+              <span class="mini"><app-story-cel [story]="s" /></span>
+              <span class="rodape-card"><em>antes</em><strong>{{ s.dor }}</strong></span>
+            </span>
+          </button>
+          <b>{{ s.nome }}</b><small>{{ s.cliente }}</small>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+@if (atual(); as s) {
+  <div class="visor" role="dialog" aria-modal="true" [attr.aria-label]="'Story: ' + s.nome" (click)="fechar()">
+    <div class="quadro" (click)="$event.stopPropagation()">
+      <div class="barras">
+        @for (x of stories; track x.id; let i = $index) {
+          <i [class.feito]="i < aberto()!">@if (i === aberto()) { <span [style.animation-duration.ms]="duracao"></span> }</i>
+        }
+      </div>
+      <button class="fechar" (click)="fechar()" aria-label="Fechar">✕</button>
+      @for (k of [s]; track k.id) {
+        <div class="conteudo">
+          <p class="dor"><em>antes</em> {{ k.dor }}</p>
+          <div class="cel-grande"><app-story-cel [story]="k" [grande]="true" /></div>
+          <button class="testar" (click)="testar(k)">Testar {{ k.nome.toLowerCase() }} →</button>
+        </div>
+      }
+      <button class="lado esq" (click)="passar(-1)" aria-label="Anterior"></button>
+      <button class="lado dir" (click)="passar(1)" aria-label="Próximo"></button>
+    </div>
+  </div>
+}
