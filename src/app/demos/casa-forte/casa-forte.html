@@ -1,0 +1,50 @@
+<div class="demo">
+  <section class="demo-painel" aria-label="Estoque">
+    <header>
+      <div><small>Casa Forte · materiais de construção</small><h2>Estoque</h2></div>
+      <label class="busca">
+        <span class="material-symbols-rounded" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar produto" aria-label="Buscar produto"
+          [value]="estoque.busca()" (input)="estoque.busca.set($any($event.target).value)" />
+      </label>
+    </header>
+
+    <table class="tab">
+      <thead>
+        <tr><th>Produto</th><th>Qtd.</th><th class="d-none d-sm-table-cell">Mínimo</th><th><span class="visually-hidden">Ação</span></th></tr>
+      </thead>
+      <tbody>
+        @for (l of estoque.filtradas(); track l.item) {
+          <tr [class.falta]="l.qtd < l.minimo">
+            <td>{{ l.item }}</td>
+            <td><b>{{ l.qtd }}</b></td>
+            <td class="d-none d-sm-table-cell">{{ l.minimo }}</td>
+            <td class="text-end acoes">
+              @if (l.qtd < l.minimo) {
+                <button class="st s0" (click)="estoque.repor(l.item)">Repor</button>
+              } @else {
+                <button class="st ok" (click)="estoque.vender(l.item)" title="Simular uma venda">Vender 1</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="vazio">Nada com "{{ estoque.busca() }}". Tente "cimento".</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <aside class="demo-lado">
+    <div class="bloco">
+      <small>Em falta agora</small>
+      <strong class="grande" [class.zero]="!estoque.emFalta()">{{ estoque.emFalta() }}</strong>
+      <small class="mt-3">Vendas por mês (mil R$)</small>
+      <div class="barras">
+        @for (v of estoque.vendas; track $index) {
+          <i [style.height.%]="(v / maiorVenda) * 100"><span>{{ v }}</span></i>
+        }
+      </div>
+    </div>
+    <p>A planilha virou sistema: o estoque avisa quando acaba.</p>
+  </aside>
+</div>
