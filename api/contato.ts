@@ -2,7 +2,7 @@
 // POST /api/contato {nome, whatsapp, negocio?, solucao?, dor, origem?, site?}
 // "site" é um campo escondido (pega-robô): gente de verdade deixa vazio.
 
-import { corpo, erro, json, texto } from './_lib/http';
+import { corpo, erro, json, texto, mesmaOrigem } from './_lib/http';
 import { bancoLigado, db, eq } from './_lib/supabase';
 
 declare const process: { env: Record<string, string | undefined> };
@@ -38,6 +38,7 @@ async function avisarPorEmail(c: Record<string, string | null>): Promise<boolean
 }
 
 export async function POST(req: Request): Promise<Response> {
+  if (!mesmaOrigem(req)) return erro('origem não permitida', 403);
   if (!bancoLigado()) return erro('sem-banco', 503);
   const d = await corpo<Entrada>(req, 3000);
   if (!d) return erro('formulário inválido');

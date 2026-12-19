@@ -4,7 +4,7 @@
 // POST /api/loja {acao: "pagar", id}              simula o banco confirmando o Pix
 // Nada aqui movimenta dinheiro: o código é só um texto de exemplo.
 
-import { corpo, erro, inteiro, json, visitante } from './_lib/http';
+import { corpo, erro, inteiro, json, visitante, mesmaOrigem } from './_lib/http';
 import { bancoLigado, db, eq } from './_lib/supabase';
 
 const CATALOGO: Record<string, number> = {
@@ -38,6 +38,7 @@ export async function GET(req: Request): Promise<Response> {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  if (!mesmaOrigem(req)) return erro('origem não permitida', 403);
   if (!bancoLigado()) return erro('sem-banco', 503);
   const v = visitante(req);
   if (!v) return erro('visitante inválido');

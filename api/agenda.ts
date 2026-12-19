@@ -4,7 +4,7 @@
 // POST /api/agenda {acao: "cancelar"}
 // O banco tem UNIQUE (visitante, profissional, dia, hora): dois clientes nunca pegam o mesmo horário.
 
-import { corpo, erro, json, visitante } from './_lib/http';
+import { corpo, erro, json, visitante, mesmaOrigem } from './_lib/http';
 import { ErroBanco, bancoLigado, db, eq } from './_lib/supabase';
 
 export const PROFISSIONAIS = ['Bia', 'Carol', 'Duda'];
@@ -57,6 +57,7 @@ export async function GET(req: Request): Promise<Response> {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  if (!mesmaOrigem(req)) return erro('origem não permitida', 403);
   if (!bancoLigado()) return erro('sem-banco', 503);
   const v = visitante(req);
   if (!v) return erro('visitante inválido');

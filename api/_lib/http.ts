@@ -44,3 +44,18 @@ export function texto(v: unknown, min: number, max: number): string | null {
 export function inteiro(v: unknown, min: number, max: number): number | null {
   return typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max ? v : null;
 }
+
+/**
+ * Só aceita escrita vinda do próprio site. Navegadores mandam "Origin" em POST;
+ * se vier de outro domínio, a função recusa (evita que outro site use a nossa API).
+ */
+export function mesmaOrigem(req: Request): boolean {
+  const origem = req.headers.get('origin');
+  if (!origem) return true; // curl, testes e o cron não mandam Origin
+  try {
+    const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? new URL(req.url).host;
+    return new URL(origem).host === host;
+  } catch {
+    return false;
+  }
+}

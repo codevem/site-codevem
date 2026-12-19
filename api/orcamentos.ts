@@ -4,7 +4,7 @@
 // POST /api/orcamentos {acao: "aprovar", codigo}               o cliente aprovou pelo link
 // O total é sempre recalculado aqui: o navegador manda só nome e quantidade.
 
-import { corpo, erro, inteiro, json, texto, visitante } from './_lib/http';
+import { corpo, erro, inteiro, json, texto, visitante, mesmaOrigem } from './_lib/http';
 import { bancoLigado, db, eq } from './_lib/supabase';
 
 /** Mesma tabela da tela (src/app/demos/orcaja/orcamento.store.ts). */
@@ -56,6 +56,7 @@ export async function GET(req: Request): Promise<Response> {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  if (!mesmaOrigem(req)) return erro('origem não permitida', 403);
   if (!bancoLigado()) return erro('sem-banco', 503);
   const v = visitante(req);
   if (!v) return erro('visitante inválido');

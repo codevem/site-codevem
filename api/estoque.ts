@@ -2,7 +2,7 @@
 // GET  /api/estoque          lista o estoque do visitante (cria o inicial na primeira vez)
 // POST /api/estoque {item, acao: "repor" | "vender"}
 
-import { corpo, erro, json, texto, visitante } from './_lib/http';
+import { corpo, erro, json, texto, visitante, mesmaOrigem } from './_lib/http';
 import { bancoLigado, db, eq } from './_lib/supabase';
 
 interface Linha { item: string; qtd: number; minimo: number; }
@@ -39,6 +39,7 @@ export async function GET(req: Request): Promise<Response> {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  if (!mesmaOrigem(req)) return erro('origem não permitida', 403);
   if (!bancoLigado()) return erro('sem-banco', 503);
   const v = visitante(req);
   if (!v) return erro('visitante inválido');

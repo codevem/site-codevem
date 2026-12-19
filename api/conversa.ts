@@ -4,7 +4,7 @@
 // As respostas seguem regras por assunto (horário, preço, convênio, endereço).
 // Cada mensagem fica salva em "mensagens"; a limpeza diária apaga tudo.
 
-import { corpo, erro, json, texto, visitante } from './_lib/http';
+import { corpo, erro, json, texto, visitante, mesmaOrigem } from './_lib/http';
 import { bancoLigado, db, eq } from './_lib/supabase';
 
 /** Limite por visitante em 24 h, para ninguém encher o banco. */
@@ -49,6 +49,7 @@ export async function GET(req: Request): Promise<Response> {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  if (!mesmaOrigem(req)) return erro('origem não permitida', 403);
   if (!bancoLigado()) return erro('sem-banco', 503);
   const v = visitante(req);
   if (!v) return erro('visitante inválido');

@@ -4,7 +4,7 @@
 // POST /api/pedidos {acao: "avancar", numero: 214}
 // O preço vem SEMPRE do cardápio daqui, nunca do navegador.
 
-import { corpo, erro, inteiro, json, visitante } from './_lib/http';
+import { corpo, erro, inteiro, json, visitante, mesmaOrigem } from './_lib/http';
 import { bancoLigado, db, eq } from './_lib/supabase';
 
 const CARDAPIO: Record<string, number> = {
@@ -51,6 +51,7 @@ export async function GET(req: Request): Promise<Response> {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  if (!mesmaOrigem(req)) return erro('origem não permitida', 403);
   if (!bancoLigado()) return erro('sem-banco', 503);
   const v = visitante(req);
   if (!v) return erro('visitante inválido');
