@@ -1,0 +1,41 @@
+<div class="demo">
+  <section class="demo-painel" aria-label="Painel da cozinha">
+    <header>
+      <div><small>Marmita da Nega</small><h2>Pedidos de hoje</h2></div>
+      <span class="dica">Toque no status para avançar</span>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi"><small>Pedidos</small><strong>{{ loja.totalPedidos() }}</strong></div>
+      <div class="kpi"><small>Em aberto</small><strong>{{ loja.emAberto() }}</strong></div>
+      <div class="kpi az"><small>Faturado</small><strong>{{ loja.faturado() | currency: 'BRL' : 'symbol' : '1.0-0' }}</strong></div>
+    </div>
+
+    <ul class="lista">
+      @for (p of loja.pedidos(); track p.numero) {
+        <li [class.novo]="p.status === 0">
+          <span class="num">#{{ p.numero }}</span>
+          <div class="flex-grow-1"><strong>{{ p.cliente }}</strong><small>{{ p.itens }}</small></div>
+          <span class="hora d-none d-sm-inline">{{ p.hora }}</span>
+          <button class="st s{{ p.status }}" (click)="loja.avancar(p.numero)">{{ status[p.status] }}</button>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <aside class="demo-lado">
+    <div class="cel" aria-label="App do cliente">
+      <div class="cel-topo">Marmita da Nega <span aria-hidden="true">🍱</span></div>
+      @for (i of loja.cardapio; track i.nome) {
+        <button class="cel-item" (click)="loja.adicionar(i.nome)">
+          <span>{{ i.nome }}</span><b>{{ i.preco | currency: 'BRL' : 'symbol' : '1.0-0' }}</b>
+          <em>{{ loja.carrinho()[i.nome] || '+' }}</em>
+        </button>
+      }
+      <button mat-flat-button class="w-100 pedir bt-lima" (click)="loja.pedir()" [disabled]="!loja.totalCarrinho()">
+        Pedir · {{ loja.totalCarrinho() | currency: 'BRL' : 'symbol' : '1.0-0' }}
+      </button>
+    </div>
+    <p>Faça um pedido no celular. Ele cai no painel na hora.</p>
+  </aside>
+</div>

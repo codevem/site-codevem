@@ -22,7 +22,7 @@ import { Logo } from './logo';
   styles: `
     .topo { position: sticky; top: 0; z-index: 20; height: 72px; padding: 0; background: var(--azul); color: #fff; }
     .marca { display: flex; align-items: center; gap: 10px; font: 700 22px Outfit; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
-    nav a { --mat-button-text-label-text-color: #fff; }
+    nav a { --mat-button-text-label-text-color: #fff; color: #fff; }
   `,
 })
 export class Topo {}
