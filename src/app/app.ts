@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
 import { Topo } from './layout/topo';
 import { Rodape } from './layout/rodape';
-import { Moldura } from './palco/moldura';
-import { Marmita } from './demos/marmita/marmita';
-import { CasaForte } from './demos/casa-forte/casa-forte';
+import { Vitrine } from './vitrine/vitrine';
 
 @Component({
   selector: 'app-root',
-  imports: [Topo, Rodape, Moldura, Marmita, CasaForte],
+  imports: [Topo, Rodape, Vitrine],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

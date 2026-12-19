@@ -1,0 +1,51 @@
+<section class="abas-faixa" id="solucoes" aria-label="Escolha uma solução">
+  <div class="container-xl">
+    <div class="abas" role="tablist">
+      @for (s of solucoes; track s.id) {
+        <button class="aba" role="tab" [attr.aria-selected]="atual() === s.id" [class.on]="atual() === s.id" (click)="escolher(s.id)">
+          <strong>{{ s.nome }}</strong><span>{{ s.paraQuando }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="faixa-palco">
+  <div class="container-xl">
+    <div class="topo-palco">
+      <p class="legenda"><b>{{ sel().cliente }}</b> · {{ modo() === 'antes' ? sel().antes : sel().depois }}</p>
+      <div class="troca" role="group" aria-label="Ver antes ou depois">
+        <button [attr.aria-pressed]="modo() === 'antes'" (click)="modo.set('antes')"><i></i>Antes</button>
+        <button [attr.aria-pressed]="modo() === 'resolvido'" (click)="modo.set('resolvido')"><i></i>Resolvido</button>
+      </div>
+    </div>
+
+    <app-moldura [url]="sel().url">
+      <div class="camadas">
+        @if (modo() === 'antes') {
+          <div class="antes" (click)="modo.set('resolvido')">
+            <span class="selo">antes da codevem</span>
+            <p class="frase">{{ sel().antes }}</p>
+            <ul class="dores">
+              @for (d of sel().dores; track d; let i = $index) {
+                <li [style.--i]="i">{{ d }}</li>
+              }
+            </ul>
+            <button class="resolver">Ver resolvido</button>
+          </div>
+        } @else {
+          @switch (atual()) {
+            @case ('app') { <app-marmita /> }
+            @case ('sistema') { <app-casa-forte /> }
+            @default {
+              <div class="em-breve">
+                <strong>{{ sel().nome }}</strong>
+                <p>Este protótipo está sendo montado agora. Volte em algumas horas.</p>
+              </div>
+            }
+          }
+        }
+      </div>
+    </app-moldura>
+  </div>
+</section>

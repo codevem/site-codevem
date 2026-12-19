@@ -1,0 +1,38 @@
+import { Component, computed, signal } from '@angular/core';
+import { Moldura } from '../palco/moldura';
+import { Marmita } from '../demos/marmita/marmita';
+import { CasaForte } from '../demos/casa-forte/casa-forte';
+import { SOLUCOES, Solucao } from './solucoes';
+
+type Modo = 'resolvido' | 'antes';
+
+/**
+ * Vitrine: abas com as 6 soluções e o palco com o protótipo funcionando.
+ * Abre sempre no "Resolvido"; o "Antes" só aparece se a pessoa tocar.
+ * A aba escolhida vai para o endereço (#app, #agenda...) para dar para mandar o link certo.
+ */
+@Component({
+  selector: 'app-vitrine',
+  imports: [Moldura, Marmita, CasaForte],
+  templateUrl: './vitrine.html',
+  styleUrl: './vitrine.scss',
+})
+export class Vitrine {
+  protected readonly solucoes = SOLUCOES;
+  protected readonly atual = signal<Solucao['id']>(idDoEndereco());
+  protected readonly modo = signal<Modo>('resolvido');
+  protected readonly sel = computed(() => this.solucoes.find(s => s.id === this.atual())!);
+
+  escolher(id: Solucao['id']) {
+    this.atual.set(id);
+    this.modo.set('resolvido');
+    history.replaceState(null, '', `#${id}`);
+  }
+}
+
+function idDoEndereco(): Solucao['id'] {
+  const apelidos: Record<string, Solucao['id']> = { marmita: 'app', gestor: 'sistema', saas: 'agenda', mvp: 'orcamento', catalogo: 'loja', atendimento: 'automacao' };
+  const h = location.hash.replace('#', '');
+  const id = apelidos[h] ?? h;
+  return SOLUCOES.some(s => s.id === id) ? (id as Solucao['id']) : 'app';
+}
