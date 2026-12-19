@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { Moldura } from '../palco/moldura';
 import { Marmita } from '../demos/marmita/marmita';
 import { CasaForte } from '../demos/casa-forte/casa-forte';
+import { Orcaja } from '../demos/orcaja/orcaja';
 import { SOLUCOES, Solucao } from './solucoes';
 
 type Modo = 'resolvido' | 'antes';
@@ -13,7 +14,7 @@ type Modo = 'resolvido' | 'antes';
  */
 @Component({
   selector: 'app-vitrine',
-  imports: [Moldura, Marmita, CasaForte],
+  imports: [Moldura, Marmita, CasaForte, Orcaja],
   templateUrl: './vitrine.html',
   styleUrl: './vitrine.scss',
 })

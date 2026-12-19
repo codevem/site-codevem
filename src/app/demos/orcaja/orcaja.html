@@ -1,0 +1,64 @@
+<div class="demo">
+  <section class="demo-painel" aria-label="Novo orçamento">
+    <header>
+      <div><small>OrçaJá · Elétrica Silva</small><h2>Novo orçamento</h2></div>
+      <span class="dica">Mude as quantidades</span>
+    </header>
+
+    <label class="cliente">
+      <span>Cliente</span>
+      <input [ngModel]="orc.cliente()" (ngModelChange)="orc.cliente.set($event)" maxlength="60" />
+    </label>
+
+    <ul class="lista">
+      @for (i of orc.itens(); track i.nome) {
+        <li [class.zerado]="!i.qtd">
+          <div class="flex-grow-1"><strong>{{ i.nome }}</strong><small>{{ i.preco | currency: 'BRL' : 'symbol' : '1.0-0' }} cada</small></div>
+          <div class="qt">
+            <button (click)="orc.mudar(i.nome, -1)" [attr.aria-label]="'Menos ' + i.nome">−</button>
+            <b>{{ i.qtd }}</b>
+            <button (click)="orc.mudar(i.nome, 1)" [attr.aria-label]="'Mais ' + i.nome">+</button>
+          </div>
+          <strong class="sub d-none d-sm-block">{{ i.preco * i.qtd | currency: 'BRL' : 'symbol' : '1.0-0' }}</strong>
+        </li>
+      }
+    </ul>
+
+    @if (orc.faltando().length) {
+      <div class="mais">
+        @for (s of orc.faltando(); track s.nome) {
+          <button (click)="orc.adicionar(s.nome)">+ {{ s.nome }}</button>
+        }
+      </div>
+    }
+
+    <div class="total">
+      <span>Total</span>
+      <strong>{{ orc.total() | currency: 'BRL' }}</strong>
+      <button mat-flat-button class="bt-lima" (click)="orc.enviar()" [disabled]="!orc.total() || orc.etapa() !== 'montando'">
+        {{ orc.etapa() === 'montando' ? 'Enviar link' : 'Link enviado ✓' }}
+      </button>
+    </div>
+  </section>
+
+  <aside class="demo-lado">
+    <div class="cel">
+      <div class="cel-topo">Orçamento #{{ orc.codigo() }} <span aria-hidden="true">⚡</span></div>
+      <small class="para">Para: {{ orc.cliente() || 'cliente' }}</small>
+      <div class="doc">
+        @for (i of orc.visiveis(); track i.nome) {
+          <div><span>{{ i.qtd }}× {{ i.nome }}</span><span>{{ i.preco * i.qtd | currency: 'BRL' : 'symbol' : '1.0-0' }}</span></div>
+        }
+      </div>
+      <div class="tot">{{ orc.total() | currency: 'BRL' : 'symbol' : '1.0-0' }}</div>
+      @switch (orc.etapa()) {
+        @case ('montando') { <p class="espera">Toque em “Enviar link” para o cliente receber.</p> }
+        @case ('enviado') {
+          <button mat-flat-button class="w-100 aprovar" (click)="orc.aprovar()">Aprovar orçamento</button>
+        }
+        @case ('aprovado') { <div class="ok">Aprovado ✓<small>A Elétrica Silva já recebeu o aviso.</small></div> }
+      }
+    </div>
+    <p>O orçamento sai em 1 minuto e o cliente aprova pelo link.</p>
+  </aside>
+</div>
