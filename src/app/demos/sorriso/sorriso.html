@@ -1,0 +1,45 @@
+<div class="demo">
+  <section class="demo-painel" aria-label="Painel de atendimento">
+    <header><div><small>Clínica Sorriso</small><h2>Atendimento de hoje</h2></div></header>
+
+    <div class="kpis">
+      <div class="kpi"><small>Conversas</small><strong>{{ chat.conversas() }}</strong></div>
+      <div class="kpi az"><small>Pela IA</small><strong>92%</strong></div>
+      <div class="kpi"><small>Agendados</small><strong>{{ chat.agendados() }}</strong></div>
+    </div>
+
+    <p class="dica-l">Toque numa pergunta ou escreva a sua. A IA responde em segundos, até de madrugada.</p>
+    <div class="perg">
+      @for (p of chat.sugestoes; track p) {
+        <button (click)="chat.perguntar(p)" [disabled]="chat.digitando()">{{ p }}</button>
+      }
+    </div>
+
+    <ul class="horas" aria-label="Respostas por horário">
+      @for (h of [['08h', 30], ['12h', 55], ['18h', 80], ['22h', 64], ['02h', 22]]; track h[0]) {
+        <li><i [style.height.%]="h[1]"></i><span>{{ h[0] }}</span></li>
+      }
+    </ul>
+    <small class="legenda-horas">Mensagens respondidas pela IA por horário. Metade chega fora do expediente.</small>
+  </section>
+
+  <aside class="demo-lado">
+    <div class="cel chat">
+      <div class="cel-topo">Clínica Sorriso <span class="on">IA online</span></div>
+      <div class="msgs" #rolagem>
+        @for (m of chat.mensagens(); track $index) {
+          <div class="bolha" [class.b]="m.de === 'b'" [class.c]="m.de === 'c'">{{ m.texto }}</div>
+        }
+        @if (chat.digitando()) {
+          <div class="bolha b dig" aria-label="Digitando"><i></i><i></i><i></i></div>
+        }
+      </div>
+      <form class="campo" (submit)="$event.preventDefault(); enviar()">
+        <input placeholder="Escreva aqui" aria-label="Sua mensagem" maxlength="300"
+          [value]="rascunho()" (input)="rascunho.set($any($event.target).value)" />
+        <button type="submit" aria-label="Enviar" [disabled]="!rascunho().trim()"><span class="material-symbols-rounded">send</span></button>
+      </form>
+    </div>
+    <p>Ninguém fica sem resposta à noite.</p>
+  </aside>
+</div>
