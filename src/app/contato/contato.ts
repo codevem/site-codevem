@@ -7,6 +7,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { NgxMaskDirective } from 'ngx-mask';
 import { Metricas } from '../core/metricas';
 import { SOLUCOES } from '../vitrine/solucoes';
+import { WHATSAPP_TEXTO, linkWhatsapp } from '../core/whatsapp';
 
 type Estado = 'parado' | 'enviando' | 'enviado' | 'erro';
 
@@ -22,6 +23,8 @@ export class Contato {
   protected readonly solucoes = SOLUCOES;
   protected readonly estado = signal<Estado>('parado');
   protected readonly mensagemErro = signal('');
+  protected readonly whatsappTexto = WHATSAPP_TEXTO;
+  protected readonly whatsappDireto = linkWhatsapp('Olá, codevem! Vim pelo site e quero conversar sobre um projeto.');
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     nome: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(80)]],
@@ -31,6 +34,13 @@ export class Contato {
     dor: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(1000)]],
     site: [''], // pega-robô, fica escondido
   });
+
+  /** WhatsApp da codevem com o que a pessoa já escreveu, para quando o envio falhar. */
+  protected whatsappPreenchido(): string {
+    const v = this.form.getRawValue();
+    const negocio = v.negocio ? ` (${v.negocio})` : '';
+    return linkWhatsapp(`Olá, codevem! Sou ${v.nome}${negocio}.\n${v.dor}`);
+  }
 
   /** Link de e-mail já preenchido, para quando o envio falhar. */
   protected mailto(): string {

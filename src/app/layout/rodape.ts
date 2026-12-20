@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Logo } from './logo';
+import { WHATSAPP_TEXTO, linkWhatsapp } from '../core/whatsapp';
 
 @Component({
   selector: 'app-rodape',
@@ -9,7 +10,10 @@ import { Logo } from './logo';
       <div class="container-xl d-flex flex-wrap align-items-center gap-3">
         <app-logo [tamanho]="28" />
         <span>codevem · fábrica de software · Uberlândia, MG</span>
-        <a class="ms-md-auto" href="mailto:contato.codevem@gmail.com">contato.codevem&#64;gmail.com</a>
+        <span class="ms-md-auto d-flex flex-wrap gap-3 justify-content-center">
+          <a [href]="zap" target="_blank" rel="noopener">WhatsApp {{ zapTexto }}</a>
+          <a href="mailto:contato.codevem@gmail.com">contato.codevem&#64;gmail.com</a>
+        </span>
       </div>
     </footer>
   `,
@@ -19,4 +23,7 @@ import { Logo } from './logo';
     @media (max-width: 767px) { .rodape div { justify-content: center; text-align: center; } }
   `,
 })
-export class Rodape {}
+export class Rodape {
+  protected readonly zap = linkWhatsapp();
+  protected readonly zapTexto = WHATSAPP_TEXTO;
+}
