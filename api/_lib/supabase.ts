@@ -27,7 +27,9 @@ export async function db<T = unknown>(caminho: string, { method = 'GET', body, p
     method,
     headers: {
       apikey: CHAVE!,
-      authorization: `Bearer ${CHAVE}`,
+      // A chave antiga (service_role) é um JWT e vai também no Authorization.
+      // A chave nova (sb_secret_...) não é JWT: vai só no apikey.
+      ...(CHAVE!.startsWith('eyJ') ? { authorization: `Bearer ${CHAVE}` } : {}),
       'content-type': 'application/json',
       ...(prefer ? { prefer } : {}),
     },

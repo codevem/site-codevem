@@ -5,7 +5,7 @@ Passo a passo para pôr o site no ar com o back-end ligado. Cada um faz com a **
 ## 1. Supabase (banco)
 1. Criar um projeto em supabase.com (região São Paulo).
 2. Em **SQL Editor**, colar e rodar `supabase/migrations/001_tabelas_e_rls.sql`.
-3. Em **Project Settings > API**, copiar a **Project URL** e a chave **service_role** (secreta).
+3. Copiar a **Project URL** (botão **Connect** no topo) e, em **Project Settings > API Keys > Secret keys**, a chave **secret** (`sb_secret_...`). A chave antiga service_role também funciona, mas será desligada em 2027.
 4. Em **Project Settings > Team**, convidar o outro dono como **Owner**.
 
 ## 2. Resend (e-mail do contato)
@@ -19,7 +19,7 @@ Passo a passo para pôr o site no ar com o back-end ligado. Cada um faz com a **
 | Variável | Onde pegar |
 |---|---|
 | `SUPABASE_URL` | Supabase, passo 1.3 |
-| `SUPABASE_SERVICE_KEY` | Supabase, passo 1.3 (service_role) |
+| `SUPABASE_SERVICE_KEY` | Supabase, passo 1.3 (secret key) |
 | `RESEND_API_KEY` | Resend, passo 2.1 |
 | `CONTATO_EMAIL` | e-mail que recebe os contatos |
 | `RESEND_FROM` | `codevem <onboarding@resend.dev>` |
