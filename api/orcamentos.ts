@@ -4,8 +4,8 @@
 // POST /api/orcamentos {acao: "aprovar", codigo}               o cliente aprovou pelo link
 // O total é sempre recalculado aqui: o navegador manda só nome e quantidade.
 
-import { corpo, erro, inteiro, json, texto, visitante, mesmaOrigem } from './_lib/http';
-import { bancoLigado, db, eq } from './_lib/supabase';
+import { corpo, erro, inteiro, json, texto, visitante, mesmaOrigem } from './_lib/http.js';
+import { bancoLigado, db, eq } from './_lib/supabase.js';
 
 /** Mesma tabela da tela (src/app/demos/orcaja/orcamento.store.ts). */
 const PRECOS: Record<string, number> = {

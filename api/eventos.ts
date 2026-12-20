@@ -2,8 +2,8 @@
 // quais stories assistem. Nada de dado pessoal: só tipo, alvo e horário.
 // POST /api/eventos {tipo: "aba" | "antes" | "story" | "contato", alvo?: "agenda"}
 
-import { corpo, erro, json, texto, mesmaOrigem } from './_lib/http';
-import { bancoLigado, db } from './_lib/supabase';
+import { corpo, erro, json, texto, mesmaOrigem } from './_lib/http.js';
+import { bancoLigado, db } from './_lib/supabase.js';
 
 const TIPOS = new Set(['aba', 'antes', 'story', 'contato']);
 

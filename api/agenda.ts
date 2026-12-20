@@ -4,8 +4,8 @@
 // POST /api/agenda {acao: "cancelar"}
 // O banco tem UNIQUE (visitante, profissional, dia, hora): dois clientes nunca pegam o mesmo horário.
 
-import { corpo, erro, json, visitante, mesmaOrigem } from './_lib/http';
-import { ErroBanco, bancoLigado, db, eq } from './_lib/supabase';
+import { corpo, erro, json, visitante, mesmaOrigem } from './_lib/http.js';
+import { ErroBanco, bancoLigado, db, eq } from './_lib/supabase.js';
 
 export const PROFISSIONAIS = ['Bia', 'Carol', 'Duda'];
 export const HORAS = ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00'];

@@ -4,8 +4,8 @@
 // POST /api/pedidos {acao: "avancar", numero: 214}
 // O preço vem SEMPRE do cardápio daqui, nunca do navegador.
 
-import { corpo, erro, inteiro, json, visitante, mesmaOrigem } from './_lib/http';
-import { bancoLigado, db, eq } from './_lib/supabase';
+import { corpo, erro, inteiro, json, visitante, mesmaOrigem } from './_lib/http.js';
+import { bancoLigado, db, eq } from './_lib/supabase.js';
 
 const CARDAPIO: Record<string, number> = {
   'Frango grelhado': 22,

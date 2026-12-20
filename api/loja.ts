@@ -4,8 +4,8 @@
 // POST /api/loja {acao: "pagar", id}              simula o banco confirmando o Pix
 // Nada aqui movimenta dinheiro: o código é só um texto de exemplo.
 
-import { corpo, erro, inteiro, json, visitante, mesmaOrigem } from './_lib/http';
-import { bancoLigado, db, eq } from './_lib/supabase';
+import { corpo, erro, inteiro, json, visitante, mesmaOrigem } from './_lib/http.js';
+import { bancoLigado, db, eq } from './_lib/supabase.js';
 
 const CATALOGO: Record<string, number> = {
   'Vestido linho': 189,

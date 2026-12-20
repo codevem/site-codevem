@@ -2,8 +2,8 @@
 // GET  /api/estoque          lista o estoque do visitante (cria o inicial na primeira vez)
 // POST /api/estoque {item, acao: "repor" | "vender"}
 
-import { corpo, erro, json, texto, visitante, mesmaOrigem } from './_lib/http';
-import { bancoLigado, db, eq } from './_lib/supabase';
+import { corpo, erro, json, texto, visitante, mesmaOrigem } from './_lib/http.js';
+import { bancoLigado, db, eq } from './_lib/supabase.js';
 
 interface Linha { item: string; qtd: number; minimo: number; }
 

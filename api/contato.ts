@@ -2,8 +2,8 @@
 // POST /api/contato {nome, whatsapp, negocio?, solucao?, dor, origem?, site?}
 // "site" é um campo escondido (pega-robô): gente de verdade deixa vazio.
 
-import { corpo, erro, json, texto, mesmaOrigem } from './_lib/http';
-import { bancoLigado, db, eq } from './_lib/supabase';
+import { corpo, erro, json, texto, mesmaOrigem } from './_lib/http.js';
+import { bancoLigado, db, eq } from './_lib/supabase.js';
 
 declare const process: { env: Record<string, string | undefined> };
 

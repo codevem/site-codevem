@@ -1,8 +1,8 @@
 // Tarefa diária da Vercel (vercel.json > crons): apaga dados de demonstração antigos.
 // A Vercel manda "Authorization: Bearer <CRON_SECRET>"; sem isso, ninguém mais chama.
 
-import { erro, json } from './_lib/http';
-import { bancoLigado, rpc } from './_lib/supabase';
+import { erro, json } from './_lib/http.js';
+import { bancoLigado, rpc } from './_lib/supabase.js';
 
 declare const process: { env: Record<string, string | undefined> };
 

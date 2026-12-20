@@ -4,8 +4,8 @@
 // As respostas seguem regras por assunto (horário, preço, convênio, endereço).
 // Cada mensagem fica salva em "mensagens"; a limpeza diária apaga tudo.
 
-import { corpo, erro, json, texto, visitante, mesmaOrigem } from './_lib/http';
-import { bancoLigado, db, eq } from './_lib/supabase';
+import { corpo, erro, json, texto, visitante, mesmaOrigem } from './_lib/http.js';
+import { bancoLigado, db, eq } from './_lib/supabase.js';
 
 /** Limite por visitante em 24 h, para ninguém encher o banco. */
 const LIMITE_DIA = 60;
