@@ -23,9 +23,22 @@
 <body>
   <div id="abrindo"><span id="quem">Abrindo o app</span><i></i></div>
   <script>
-    const n = new URLSearchParams(location.search).get('e');
-    if (n) document.getElementById('quem').textContent = 'Abrindo o app da ' + n.slice(0, 40);
-    addEventListener('flutter-first-frame', () => document.getElementById('abrindo').remove());
+    const n = (new URLSearchParams(location.search).get('e') || '').trim().slice(0, 40), a = document.getElementById('abrindo');
+    // Empresas com marca própria: cor de fundo, cor do texto e logo na abertura.
+    const m = {
+      'climatizar udi': ['#fff', '#14181F', 'climatizar', 'width:250px'],
+      'summer ice ar condicionado': ['#0A58A8', '#fff', 'summerice', 'width:128px'],
+      'praga controle e manejo integrado': ['#fff', '#14181F', 'praga', 'width:210px'],
+      'acr controle ambiental': ['#224C6E', '#fff', 'acr', 'width:128px'],
+    }[n.toLowerCase()];
+    if (n) document.getElementById('quem').textContent = 'Abrindo o app da ' + n;
+    if (m) {
+      document.body.style.background = document.documentElement.style.background = m[0];
+      a.style.color = m[1];
+      a.insertAdjacentHTML('afterbegin', `<img src="assets/marcas/${m[2]}-logo.png" alt="" style="margin:auto;${m[3]}">`);
+      a.querySelector('i').style.background = m[0] === '#fff' ? '#C3CAD4' : '';
+    }
+    addEventListener('flutter-first-frame', () => a.remove());
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
