@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="/campo/">
+  <meta charset="UTF-8">
+  <title>App da Artcool</title>
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="App da Artcool">
+  <meta property="og:description" content="Visitas, orçamento, relatório assinado e clientes chamados de volta.">
+  <meta property="og:image" content="https://codevem.vercel.app/campo/empresas/artcool-capa.jpg">
+  <meta property="og:type" content="website">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visita, relatório assinado e cliente chamado de volta na data certa.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#04454C">
+  <link rel="icon" type="image/png" href="empresas/artcool-logo.png">
+  <style>
+    html,body{margin:0;height:100%;background:#04454C}
+    #abrindo{position:fixed;inset:0;display:grid;place-content:center;gap:18px;text-align:center;color:#fff;font:600 20px/1.3 system-ui,sans-serif}
+    #abrindo i{display:block;width:180px;height:6px;margin:auto;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+    #abrindo i::after{content:"";display:block;height:100%;width:40%;border-radius:3px;background:#5CCBD6;animation:v 1.1s ease-in-out infinite alternate}
+    @keyframes v{to{transform:translateX(150%)}}
+    @media(prefers-reduced-motion:reduce){#abrindo i::after{animation:none;width:100%}}
+  </style>
+</head>
+<body>
+  <div id="abrindo"><img src="empresas/artcool-logo.png" width="128" height="128" alt="Artcool" style="margin:auto"><span>Abrindo o app da Artcool</span><i></i></div>
+  <script>
+    window.empresa = "{\"nome\": \"Artcool\", \"ramo\": \"ar\", \"cor\": \"04454C\", \"destaque\": \"5CCBD6\", \"letra\": \"Barlow\", \"logo\": \"empresas/artcool-logo.png\", \"foto\": \"empresas/artcool-foto.jpg\", \"documento\": \"Relatório de serviço\", \"documentos\": {\"Instalação\": \"Termo de instalação\"}, \"servicos\": [\"Higienização\", \"Instalação\", \"Carga de gás\", \"Manutenção\"], \"checklists\": {\"Higienização\": [\"Proteger parede e móveis\", \"Lavar filtros e serpentina\", \"Limpar bandeja e dreno\", \"Aplicar bactericida\", \"Medir temperatura de saída\"], \"Instalação\": [\"Conferir ponto elétrico\", \"Fixar as duas unidades\", \"Fazer vácuo na tubulação\", \"Testar o dreno\", \"Medir temperatura de saída\"], \"Carga de gás\": [\"Procurar vazamento\", \"Medir a pressão\", \"Fazer vácuo\", \"Completar o gás\", \"Medir temperatura de saída\"]}, \"historico\": [\"Higienização\", \"Carga de gás\", \"Instalação do aparelho\"]}";
+    addEventListener('flutter-first-frame', () => document.getElementById('abrindo').remove());
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
