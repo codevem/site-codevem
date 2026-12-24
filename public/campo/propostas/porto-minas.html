@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="/campo/propostas/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Porto Minas Hotel e Convenções | Uberlândia</title>
+  <meta name="description" content="Hotel em Uberlândia com café da manhã, restaurante e centro de convenções.">
+  <meta name="theme-color" content="#1D1511">
+  <link rel="icon" href="data:,">
+  <style>
+    html,body{margin:0;height:100%;background:#1D1511}
+    #abre{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:26px}
+    #abre img{width:230px;height:auto}
+    #abre i{display:block;width:150px;height:4px;border-radius:2px;background:#453629;overflow:hidden}
+    #abre i::after{content:"";display:block;height:100%;width:40%;border-radius:2px;background:#DCB26E;animation:v 1s ease-in-out infinite alternate}
+    @keyframes v{to{transform:translateX(150%)}}
+    @media(prefers-reduced-motion:reduce){#abre i::after{animation:none;width:100%}}
+  </style>
+</head>
+<body>
+  <div id="abre"><img src="assets/assets/pm-logo.webp" alt="Porto Minas Hotel"><i></i></div>
+  <script>
+    var empresa = 'porto-minas';
+    addEventListener('flutter-first-frame', function () { document.getElementById('abre').remove(); });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

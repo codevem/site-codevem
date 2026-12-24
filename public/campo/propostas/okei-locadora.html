@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="/campo/propostas/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Okei Locadora | Aluguel de carros em Uberlândia</title>
+  <meta name="description" content="Aluguel de carros em Uberlândia por dia, por mês ou por ano.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:,">
+  <style>
+    html,body{margin:0;height:100%;background:#FFFFFF}
+    #abre{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:26px}
+    #abre img{width:230px;height:auto}
+    #abre i{display:block;width:150px;height:4px;border-radius:2px;background:#E3E8D8;overflow:hidden}
+    #abre i::after{content:"";display:block;height:100%;width:40%;border-radius:2px;background:#7DA31F;animation:v 1s ease-in-out infinite alternate}
+    @keyframes v{to{transform:translateX(150%)}}
+    @media(prefers-reduced-motion:reduce){#abre i::after{animation:none;width:100%}}
+  </style>
+</head>
+<body>
+  <div id="abre"><img src="assets/assets/ok-logo.webp" alt="Okei Locadora"><i></i></div>
+  <script>
+    var empresa = 'okei-locadora';
+    addEventListener('flutter-first-frame', function () { document.getElementById('abre').remove(); });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="/campo/propostas/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Transportadora Eskala | Mudanças em Uberlândia</title>
+  <meta name="description" content="Mudança residencial, comercial e interestadual saindo de Uberlândia.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:,">
+  <style>
+    html,body{margin:0;height:100%;background:#FFFFFF}
+    #abre{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:26px}
+    #abre img{width:230px;height:auto}
+    #abre i{display:block;width:150px;height:4px;border-radius:2px;background:#E1E7EB;overflow:hidden}
+    #abre i::after{content:"";display:block;height:100%;width:40%;border-radius:2px;background:#8CC63F;animation:v 1s ease-in-out infinite alternate}
+    @keyframes v{to{transform:translateX(150%)}}
+    @media(prefers-reduced-motion:reduce){#abre i::after{animation:none;width:100%}}
+  </style>
+</head>
+<body>
+  <div id="abre"><img src="assets/assets/ek-logo.webp" alt="Transportadora Eskala"><i></i></div>
+  <script>
+    var empresa = 'transportadora-eskala';
+    addEventListener('flutter-first-frame', function () { document.getElementById('abre').remove(); });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
