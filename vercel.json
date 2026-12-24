@@ -4,7 +4,7 @@
   "outputDirectory": "dist/site-codevem/browser",
   "redirects": [
     { "source": "/undgnd", "destination": "https://undgnd-archive.vercel.app/", "permanent": false },
-    { "source": "/undgnd/:path*", "destination": "https://undgnd-archive.vercel.app/", "permanent": false }
+    { "source": "/undgnd/(.*)", "destination": "https://undgnd-archive.vercel.app/", "permanent": false }
   ],
   "crons": [
     {
