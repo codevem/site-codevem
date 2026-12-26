@@ -22,7 +22,23 @@
 <body>
   <div id="abre"><img src="assets/assets/ns-logo.webp" alt="Auto Center NSA"><i></i></div>
   <script>
-    var empresa = 'auto-center-nsa';
+    var empresa = 'auto-center-nsa', som;
+    function tocarNota(i, atraso) {
+      try {
+        som = som || new (window.AudioContext || window.webkitAudioContext)();
+        if (som.state === 'suspended') som.resume();
+        var t = som.currentTime + .01 + atraso, f = [261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25][i];
+        [[1, .28, 1.1], [4, .07, .28], [2, .05, .6]].forEach(function (h) {
+          var o = som.createOscillator(), g = som.createGain();
+          o.frequency.value = f * h[0];
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(h[1], t + .006);
+          g.gain.exponentialRampToValueAtTime(.0001, t + h[2]);
+          o.connect(g).connect(som.destination);
+          o.start(t); o.stop(t + h[2] + .05);
+        });
+      } catch (e) {}
+    }
     addEventListener('flutter-first-frame', function () { document.getElementById('abre').remove(); });
   </script>
   <script src="flutter_bootstrap.js" async></script>
